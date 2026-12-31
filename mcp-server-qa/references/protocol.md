@@ -14,6 +14,8 @@ For other transports, use the project's supported client and test the correspond
 
 ## Inspector and discovery
 
+Check [client and server access requirements](access.md) before connecting. A local client can trigger paid upstream calls.
+
 Use the project's pinned [MCP Inspector](https://github.com/modelcontextprotocol/inspector) or a verified local CLI. Check its help for the installed version. For a trusted Node stdio build, set `INSPECTOR` to the executable, `ENTRY` to the server path and `READ_TOOL` to a fixture-safe, zero-argument tool. Capture stdout separately from diagnostics. Each invocation can start a new process.
 
 ```sh

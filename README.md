@@ -187,7 +187,7 @@ Check a Model Context Protocol server through the same interface a user runs. St
 
 The skill includes an offline Python helper to compare saved tool listings. It flags additions, removals and changes to descriptions, schemas and annotations. You can also set project-specific tool count and byte limits.
 
-For a release, the agent checks the installed package, supported hosts, permissions and operating costs. It reports which checks ran, which were blocked and how to reproduce each finding.
+For a release, the agent checks the installed package, supported hosts, permissions and operating costs. It reports which checks ran, which were blocked and how to reproduce each finding. The [access guide](./mcp-server-qa/references/access.md) lists credential requirements, potential charges and free alternatives for each service.
 
 ---
 
