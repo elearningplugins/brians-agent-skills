@@ -134,6 +134,7 @@ These skills are experiments in doing exactly that.
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`pr-quality`](./pr-quality)           | Prepare and review pull requests using exact diff accounting, testing evidence, blast radius analysis, implementation review, and questions designed to challenge whether the proposed solution is actually the right one. |
 | [`qa-unit-testing`](./qa-unit-testing) | Build stronger TypeScript unit tests by combining example based tests, fast-check property testing, and Stryker mutation analysis to find gaps ordinary coverage metrics miss.                                             |
+| [`mcp-server-qa`](./mcp-server-qa) | Test MCP servers through real clients, compare tool definitions, reproduce failures and assess release readiness. |
 | [`linkedin-vertical-captioned-clip`](./linkedin-vertical-captioned-clip) | Cut a live/stream recording into a LinkedIn 9:16 Remotion clip with TikTok-style one-word captions from Parakeet word timestamps (auto-editor), face-safe placement, filler stripping, and a short end fade. |
 | [`claude-code-setup`](./claude-code-setup) | Set up Claude Code on a new computer the way you are used to, covering model, effort, subagents and MCP servers, then audit the result with secrets masked and every change shown first. |
 
@@ -177,6 +178,16 @@ A test suite that executes every line but survives meaningful mutations still ha
 The goal is not maximum test count or maximum coverage.
 
 The goal is tests that catch real defects.
+
+---
+
+## `mcp-server-qa`
+
+Check a Model Context Protocol server through the same interface a user runs. Start with discovery, then call a tool with a client that validates its output. Exercise a failure and check that the next call still works.
+
+The skill includes an offline Python helper to compare saved tool listings. It flags additions, removals and changes to descriptions, schemas and annotations. You can also set project-specific tool count and byte limits.
+
+For a release, the agent checks the installed package, supported hosts, permissions and operating costs. It reports which checks ran, which were blocked and how to reproduce each finding.
 
 ---
 
@@ -253,6 +264,7 @@ or:
 ```bash
 gh skill install elearningplugins/brians-agent-skills pr-quality
 gh skill install elearningplugins/brians-agent-skills qa-unit-testing
+gh skill install elearningplugins/brians-agent-skills mcp-server-qa
 gh skill install elearningplugins/brians-agent-skills linkedin-vertical-captioned-clip
 gh skill install elearningplugins/brians-agent-skills claude-code-setup
 ```
@@ -297,6 +309,15 @@ coverage where appropriate, and use mutation testing to find assertions
 that are missing.
 ```
 
+
+## Review an MCP server for release
+
+```text
+/mcp-server-qa
+
+Compare this branch with the last release. Run the applicable client
+and contract checks, reproduce any failures and tell me what blocks release.
+```
 
 ## Make a LinkedIn vertical clip
 
