@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCP Server QA"
+  short_description: "Test MCP contracts, safety and release readiness"
+  default_prompt: "Use $mcp-server-qa to review this MCP server for release, run applicable checks, and report blockers with reproduction steps."

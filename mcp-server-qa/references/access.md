@@ -1,0 +1,48 @@
+# Access, costs and free alternatives
+
+Check the exact mode before running a tool. A free tier can require sign-in, and a keyless client can still send data or trigger a billable request. Check the target server, its downstream providers and any model used to grade results independently.
+
+- Use only authorized credentials already configured for the task. Record the credential type or variable name. Never request a secret in chat, print its value or include it in evidence.
+- Verify current plan limits and permission to send data before using a service. If access is missing, a tool costs money, or pricing is unclear, offer the free path and run it where feasible. Require explicit authorization for charges or uploads.
+- Report the original check and substitute separately. Preserve required gates. Apply the same process to tools added by the project.
+
+## Server and client checks
+
+| Check | Access and possible costs | Free path without a service key and its limits |
+| --- | --- | --- |
+| Target MCP server and upstream APIs | A remote or local server may need OAuth, a token, a provider key or a paid account. Check even read-only calls. | Run the real server with synthetic provider fixtures. If unavailable, inspect a sanitized saved listing. Leave live access, quota handling and remote behavior unverified. |
+| MCP Inspector, official conformance suite, SDK clients and JSON-RPC | Local runners are free without vendor keys. Target authentication still applies. Some scenarios require particular fixtures or transports. | Exercise a local fixture server or replay saved responses through the client. Use Python 3 and `scripts/compare_tools.py` for offline listing differences. A replay cannot verify a live handshake or establish conformance. |
+| [Claude Code](https://code.claude.com/docs/en/authentication), [Claude Desktop](https://claude.com/pricing) and Cursor | Host sign-in, feature eligibility, subscription or usage limits may apply. Some configurations use a billable provider key or cloud identity. | Repeat discovery, a call and a controlled failure with Inspector or the project's SDK. Leave host-specific selection, consent and rendering unverified. |
+| [Glama Directory API](https://glama.ai/mcp/reference) and [Tool Definition Quality Score](https://github.com/glama-ai/tool-definition-quality-score) | Directory reads require a Glama bearer key (`GLAMA_API_KEY`). Check account limits and data terms. Reading the rubric is free. Automated model judging can incur separate fees. | Apply the published rubric manually to each saved definition. Record the rubric revision and compare names, descriptions and parameter guidance with actual behavior. Label this a manual review. It cannot establish a Glama-issued score or listing status. |
+| [mcp-eval](https://mcp-eval.ai/quickstart) | The open-source harness can invoke paid models. Its quickstart uses provider credentials such as `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`. Check judges too. | Replay the expected calls against local fixtures and assert tool names, arguments and outcomes. This tests the task path. Actual agent selection remains untested. |
+| [Promptfoo](https://www.promptfoo.dev/pricing/) | Local evaluation is free. Hosted features may require an account or paid plan. Remote providers and model graders can require keys and incur usage charges. | Use a [local model](https://www.promptfoo.dev/docs/providers/ollama/) with deterministic assertions, or [echo](https://www.promptfoo.dev/docs/providers/echo/) for fixture and assertion checks. Echo makes no model choice. Local results apply only to the model tested. |
+
+## Security and dependencies
+
+| Check | Access and possible costs | Free path without a service key and its limits |
+| --- | --- | --- |
+| [Cisco MCP Scanner](https://github.com/cisco-ai-defense/mcp-scanner) | Local YARA rules need no key. Cisco AI Defense uses `MCP_SCANNER_API_KEY`. Model analysis may use `MCP_SCANNER_LLM_API_KEY` or a provider identity. Both services can require paid access. | Explicitly select `--analyzers yara` and a fixture target. Run local schema checks if supported. Record missing hosted analysis. Disable external lookups even if keys are configured. |
+| [VirusTotal](https://docs.virustotal.com/reference/public-vs-premium-api) in Cisco MCP Scanner | Lookups require `VIRUSTOTAL_API_KEY` and can activate automatically when configured. The public API restricts usage and commercial use. Premium access costs money. | Set `MCP_SCANNER_VIRUSTOTAL_ENABLED=false` for local checks on supported versions. Compare packaged file hashes with trusted release manifests when available. Matching hashes cannot establish malware reputation. |
+| [Semgrep](https://semgrep.dev/docs/cli-usage) | Community Edition runs locally without login. [Platform CI](https://docs.semgrep.dev/deployment/add-semgrep-to-other-ci-providers) uses sign-in or `SEMGREP_APP_TOKEN`. [Plans](https://semgrep.dev/pricing) include limited free access and paid features. | Run `semgrep scan --config ./reviewed-rules.yml --metrics=off .` with an existing reviewed local rules file. Remote rules can involve network access. Record the rules used and leave platform policy and proprietary analysis unverified. |
+| [GitHub CodeQL, secret scanning and push protection](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security) | Reviewing alerts requires repository permissions and sign-in or an authorized token. Eligible public repositories have free coverage. Private repositories may require GitHub Code Security or Secret Protection. Check CodeQL licensing before local use. | Use Semgrep Community Edition with local rules and the Gitleaks CLI on the relevant history. These checks cannot reproduce CodeQL coverage or verify server-side push blocking. |
+| [Gitleaks Action](https://github.com/gitleaks/gitleaks-action) | The action uses a GitHub token and requires `GITLEAKS_LICENSE` for organization repositories. Check license terms and runner costs. | Run the free [Gitleaks CLI](https://github.com/gitleaks/gitleaks) locally with `gitleaks git --redact .` in a complete checkout. Report the history covered. The action and its enforcement remain untested. |
+| [Socket](https://docs.socket.dev/reference/authentication) | The API uses an organization token. [Free plan limits and paid features](https://socket.dev/pricing) vary. | Check a public package report where accessible, run npm audit if permitted and inspect lockfile changes, package scripts and tarball contents. These cannot reproduce organization policies or the complete Socket assessment. |
+| [Dependabot alerts](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts) | Standard alerts are free on supported repositories. Viewing them requires appropriate GitHub access. API reads require a token. | Run the ecosystem's advisory check such as npm audit. Review locked versions and transitive paths locally. Leave repository alert status and dismissals unknown. |
+| [npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit/) | The public registry normally accepts free anonymous audits. Private registries may require tokens or a plan. Audit submits dependency information. | If network access or disclosure is unsuitable, inspect the lockfile against locally available advisories and record their age. Without advisory data, report only dependency changes and leave vulnerability status unknown. |
+
+## Build and distribution
+
+| Check | Access and possible costs | Free path without a service key and its limits |
+| --- | --- | --- |
+| [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard hosted runners are free for public repositories. Private quotas, larger runners and storage can incur charges. Workflows may rely on `GITHUB_TOKEN` or provider secrets. | Run the applicable build and test commands locally. Check workflows with actionlint and ShellCheck. Leave runner images, repository permissions and hosted gates unverified. |
+| [npm publishing and provenance](https://docs.npmjs.com/trusted-publishers/) | Private installs can require a registry token or subscription. Publishing requires authorized authentication such as a trusted publishing identity. | Use local dependencies, Changesets version checks and `npm pack --dry-run`. Inspect the built tarball and test a cached install if possible. This cannot prove publication, public installability or registry provenance. |
+| [MCP Registry](https://modelcontextprotocol.io/registry/authentication) | Namespace verification and publication require an authorized identity. Local manifest validation is free and keyless. | Run `mcp-publisher validate server.json` and compare the manifest to the built package. Leave ownership and live listing status unverified. Do not publish during review. |
+
+Local Node.js tests, TypeScript, Zod, ESLint, Prettier, Knip, fast-check, Stryker, Playwright, actionlint and ShellCheck need no paid service or API key for local use. Inspect project scripts for external integrations first. The MCP, JSON-RPC and JSON Schema specifications and OWASP MCP Top 10 are free to consult manually. Cite the revision and the checks performed.
+
+## Example evidence
+
+| Check | Access and cost | Result | Evidence and remaining gap |
+| --- | --- | --- | --- |
+| Semgrep platform policy | Organization token unavailable, plan unknown | Blocked | Required policy decision outstanding |
+| Semgrep Community Edition | Free, local rules, no key | Passed | No findings with the recorded rules on the reviewed revision. Hosted policy coverage unknown. |

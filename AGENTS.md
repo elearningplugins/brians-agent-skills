@@ -6,6 +6,7 @@ This repo publishes reusable Agent Skills (`SKILL.md`), not an application.
 
 - `pr-quality/` — PR preparation and review skill
 - `qa-unit-testing/` — TypeScript unit / property / mutation testing skill
+- `mcp-server-qa/` — MCP server contracts, client compatibility and release checks
 - `linkedin-vertical-captioned-clip/` — LinkedIn 9:16 Remotion clip with Parakeet word captions
 - `claude-code-setup/` — set up Claude Code on a new computer the way the owner is used to, then audit it
 
